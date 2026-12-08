@@ -288,12 +288,12 @@ addEventListener("keydown", e => e.key === "Escape" && menu.classList.remove("on
 // Sensores que funcionam sem permissão explícita são usados automaticamente.
 // Em iPhone/iPad, o Safari bloqueia a inclinação física sem autorização; nesses
 // aparelhos, o efeito acompanha o dedo como alternativa sem pedir permissão.
-const limitar = n => Math.max(-.22, Math.min(.22, n));
+const limitar = n => Math.max(-.42, Math.min(.42, n));
 let fonteMovimento = "toque", baseInclinacao = null, sensorAtivo = false;
 function mover(x, y){
   x = limitar(x); y = limitar(y);
-  $("#img").style.transform = `scale(1.2) translate(${-x*50}px,${-y*50}px)`;
-  $("#nome").style.translate = `${x*24}px ${y*14}px`;
+  $("#img").style.transform = `scale(1.28) translate(${-x*65}px,${-y*65}px)`;
+$("#nome").style.translate = `${x*34}px ${y*20}px`;
 }
 mover(0, 0);
 
