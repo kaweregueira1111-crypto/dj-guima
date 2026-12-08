@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Site Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e14;--fg:#f4f2ec;--linha:#3a3b42;--f:200px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Montserrat,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:32px 5vw;z-index:20;mix-blend-mode:difference}
+.logo{font-weight:900;font-size:36px;letter-spacing:-3px}
+.abrir{background:none;border:0;color:inherit;font:900 30px Montserrat,Arial,sans-serif;cursor:pointer}
+
+nav{position:fixed;inset:0;background:var(--fg);color:var(--bg);z-index:30;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;clip-path:inset(0 0 100% 0);visibility:hidden;transition:.6s cubic-bezier(.7,0,.2,1)}
+nav.on{clip-path:inset(0);visibility:visible}
+nav a{font-size:clamp(40px,9vw,100px);font-weight:900;line-height:1.1;transition:padding .3s}
+nav a:hover{padding-left:30px}
+nav button{position:absolute;top:32px;right:5vw}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 5vw 40px;position:relative}
+.palco{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%}
+h1{font-size:var(--f);font-weight:900;line-height:.8;height:.8em;white-space:nowrap;position:relative;z-index:2;pointer-events:none;
+  background:linear-gradient(#fff .53em,rgba(255,255,255,.6) .53em);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sobe 1s both}
+.foto{width:min(790px,90vw);aspect-ratio:1.64;margin-top:calc(var(--f) * -.27);overflow:hidden;background:linear-gradient(135deg,#243b55,#6b2d5c 55%,#c4572e);animation:abre 1.2s .2s both}
+.foto div{width:100%;height:100%;background:url("foto.jpg") center/cover;transition:transform .3s ease-out;transform:scale(1.08)}
+@keyframes sobe{from{opacity:0;transform:translateY(50px)}}
+@keyframes abre{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
+
+.barra{width:100%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.caixa{border:1px solid var(--linha);height:60px;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:700;font-size:14px}
+.direita{display:flex;gap:16px;flex-wrap:wrap}
+.tempo b{font:500 34px Georgia,serif}
+.botao{background:#fff;color:#111;height:60px;display:flex;align-items:center;font-weight:700}
+.botao span{padding:0 30px}
+.botao i{font-style:normal;border-left:1px solid #ddd;height:100%;width:60px;display:grid;place-items:center;font-size:24px;transition:.3s}
+.botao:hover i{background:#111;color:#fff}
+
+section.conteudo{min-height:100svh;padding:120px 5vw}
+h2{font-size:clamp(44px,10vw,130px);font-weight:900;line-height:1;margin-bottom:40px}
+.item{display:flex;justify-content:space-between;gap:20px;padding:28px 0;border-top:1px solid var(--linha);font-size:clamp(18px,3vw,32px);font-weight:700;transition:.3s}
+.item:hover{background:#fff;color:#111;padding-left:20px;padding-right:20px}
+footer{padding:40px 5vw;border-top:1px solid var(--linha)}
+
+@media(max-width:700px){.barra,.direita{justify-content:center}.esconde{display:none}}
+@media(max-width:700px){
+  header{padding:20px 5vw}.logo{font-size:30px}.abrir{font-size:22px}nav button{top:20px}
+  .hero{padding:80px 5vw 24px}
+  .foto{width:92vw;aspect-ratio:4/5;max-height:58svh}
+  .foto div{animation:flutua 7s ease-in-out infinite alternate}
+  .direita{width:100%;flex-direction:column;gap:10px}
+  .tempo{justify-content:space-around}.tempo b{font-size:28px}
+  .botao{justify-content:space-between}
+  section.conteudo{min-height:auto;padding:80px 5vw}
+  .item{font-size:18px;align-items:center;min-height:72px}
+  .item:active{background:#fff;color:#111;padding-left:14px;padding-right:14px}
+}
+@keyframes flutua{from{translate:-8px 0}to{translate:8px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.nebulosa{position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+  background:radial-gradient(ellipse 45% 30% at 20% 28%,rgba(88,80,180,.24),transparent 70%),
+    radial-gradient(ellipse 40% 35% at 82% 68%,rgba(40,100,165,.20),transparent 70%),
+    radial-gradient(ellipse 60% 18% at 50% 52%,rgba(130,110,190,.10),transparent 70%);
+  animation:nebula 40s ease-in-out infinite alternate}
+@keyframes nebula{to{transform:translate(6%,-5%) rotate(12deg) scale(1.12)}}
+#estrelas{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
+.eventos{padding:40px 0 90px;overflow:hidden;text-align:center}
+.cena{position:relative}
+.cena .fundo{width:min(1200px,76vw);height:clamp(420px,80vh,800px);margin:auto;background:url("tour.jpg") center/cover,linear-gradient(160deg,#101a6b,#3b3fd0 55%,#0b0d2a)}
+.faixas{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3vw}
+.faixa{display:flex;width:max-content;animation:andar 40s linear infinite}
+.faixa:nth-child(2){animation-direction:reverse}
+.faixa button{background:none;border:0;cursor:pointer;white-space:nowrap;padding:0 .45em;font:700 clamp(64px,9vw,130px)/1.25 Poppins,Arial,sans-serif;color:transparent;-webkit-text-stroke:3px #fff;letter-spacing:.03em;text-transform:uppercase}
+@keyframes andar{to{transform:translateX(-50%)}}
+.agendar{position:relative;margin-top:6px;border:0;cursor:pointer;padding:0 44px;font:700 20px Montserrat,Arial,sans-serif;display:inline-flex}
+dialog{margin:auto;width:min(460px,94vw);max-height:90dvh;padding:24px;background:#14151d;color:#f4f2ec;border:1px solid #3a3b42}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog button,dialog input,.link{font:600 15px Montserrat,Arial,sans-serif;padding:10px;background:transparent;color:inherit;border:1px solid #3a3b42;cursor:pointer}
+dialog input,.link{width:100%;display:block;margin:8px 0;text-align:center}
+dialog button.sel,dialog .forte,.link{background:#fff;color:#111}
+dialog button:disabled{opacity:.25;cursor:default}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.grade button{padding:8px 0}
+.opcoes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.topo{display:flex;justify-content:space-between;align-items:center}
+.faixa:hover{animation-play-state:paused}
+.cena .fundo{transition:opacity .35s}
+.cena .fundo,.posts a{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.lema{font-size:13px;letter-spacing:.12em;opacity:.55;margin:10px 0}
+.perfil{width:min(620px,92vw);margin:0 auto;padding:60px 0 90px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.cab div{flex:1;display:flex;flex-direction:column}.cab small{opacity:.6}
+.avatar{width:64px;height:64px;border-radius:50%;border:3px solid transparent;background:url("perfil.jpg") center/cover padding-box,linear-gradient(45deg,#f9a03f,#e1306c,#833ab4) border-box}
+.cab a{background:#fff;color:#111;font-weight:700;font-size:14px;padding:9px 20px;border-radius:8px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.posts a{aspect-ratio:1;background-size:cover;background-position:center}
+header{display:contents}
+.logo{position:fixed;left:5vw;top:28px;z-index:20}
+.logo img{display:block;height:52px;max-width:45vw;object-fit:contain}
+header .abrir{position:fixed;right:5vw;top:32px;z-index:20;mix-blend-mode:difference}
+@media(max-width:700px){.logo{top:16px}.logo img{height:40px}header .abrir{top:20px}}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.tambem{font-size:12px;opacity:.55;border:1px solid var(--linha);border-radius:20px;padding:8px 16px}
+.tambem:hover{opacity:1}
+.trava{height:300svh}
+.trava .hero{position:sticky;top:0;height:100svh}
+.foto{position:relative}
+.bloco{width:100%;display:flex;flex-direction:column;align-items:center}
+.capa{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:0;pointer-events:none}
+#img2{width:100%;height:100%;background:url("foto2.jpg") center/cover,linear-gradient(135deg,#0f2f3f,#1d6a72 55%,#d9a441);transition:transform .3s ease-out}
+.faixas{filter:drop-shadow(0 0 6px rgba(0,0,0,.7))}
+@media(max-width:700px){.faixa button{-webkit-text-stroke-width:2px;font-size:68px}}
+h1{transition:translate .3s ease-out}
+.foto{width:min(580px,74vw)}
+@media(max-width:700px){.foto{width:74vw;max-height:46svh}}
+</style>
+</head>
+<body>
+<div class="nebulosa"></div>
+<canvas id="estrelas"></canvas>
+
+<header>
+  <a class="logo" href="#inicio"></a>
+  <button class="abrir" id="abrir">☰ MENU</button>
+</header>
+
+<nav id="menu">
+  <button class="abrir" id="fechar">✕ FECHAR</button>
+  <a href="#inicio">Início</a>
+  <a href="#" id="menu-agenda">Agenda</a>
+  <a id="insta" target="_blank">Instagram</a>
+</nav>
+
+<main>
+  <div class="trava" id="trava">
+  <section class="hero" id="inicio">
+    <div class="palco">
+      <div class="bloco">
+      <h1 id="nome"></h1>
+      <div class="foto"><div id="img"></div></div>
+      <div class="capa" id="capa"><div id="img2"></div></div>
+      </div>
+    </div>
+    <div class="barra">
+      <a class="caixa esconde" href="#eventos">ROLE PARA BAIXO <span id="pagina">01 / 03</span></a>
+          </div>
+  </section>
+  </div>
+
+  <section class="eventos" id="eventos">
+    <div class="cena"><div class="fundo"></div><div class="faixas" id="faixas"></div></div>
+    <p class="lema">fizemos todo tipo de festas</p>
+    <button class="botao agendar" id="agendar">AGENDE O SEU</button>
+  </section>
+
+  <section class="perfil" id="perfil">
+    <div class="cab"><span class="avatar"></span><div><b id="arroba"></b><small>DJ para eventos</small></div><a id="seguir" target="_blank">Seguir</a></div>
+    <div class="posts" id="posts"></div>
+  </section>
+</main>
+
+<footer><span id="rodape"></span>
+  <a class="tambem" href="https://wa.me/5581984721031?text=Ol%C3%A1!%20Quero%20um%20site%20tamb%C3%A9m." target="_blank">tenha um site também</a>
+</footer>
+
+<script>
+// ===== EDITE AQUI PARA CADA DJ =====
+const DJ = {
+  nome: "GUIMA",
+  logo: "G//",
+  arroba: "djguima",
+  instagram: "https://instagram.com/"
+};
+// A foto: coloque um arquivo "foto.jpg" na mesma pasta.
+// ===================================
+
+const $ = s => document.querySelector(s);
+$("#nome").textContent = DJ.nome;
+const marca = new Image();
+marca.alt = "DJ " + DJ.nome;
+marca.onerror = () => $(".logo").textContent = DJ.logo;  // aparece se faltar o logo.png
+marca.src = "logo.png";
+$(".logo").replaceChildren(marca);
+$("#insta").href = DJ.instagram;
+$("#rodape").textContent = "© " + new Date().getFullYear() + " DJ " + DJ.nome;
+document.title = "DJ " + DJ.nome;
+
+// ajusta o tamanho do nome à largura da tela
+function ajustar(){
+  const h = $("#nome");
+  document.documentElement.style.setProperty("--f","100px");
+  const largura = Math.min(600, innerWidth * .74);
+  const tam = Math.min(100 * largura / h.offsetWidth, innerHeight * .26);
+  document.documentElement.style.setProperty("--f", tam + "px");
+}
+document.fonts.ready.then(ajustar);
+addEventListener("resize", ajustar);
+
+// perfil estilo Instagram
+$("#arroba").textContent = "@" + DJ.arroba;
+$("#seguir").href = DJ.instagram;
+for (let i = 1; i <= 3; i++){
+  const a = document.createElement("a");
+  a.href = DJ.instagram; a.target = "_blank"; a.setAttribute("aria-label", "Foto " + i + " no Instagram");
+  a.style.backgroundImage = `url("insta${i}.jpg"), linear-gradient(135deg,#1c2150,#4a2a6e)`;
+  $("#posts").append(a);
+}
+
+// menu
+const menu = $("#menu");
+$("#abrir").onclick = () => menu.classList.add("on");
+$("#fechar").onclick = () => menu.classList.remove("on");
+menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.classList.remove("on"));
+addEventListener("keydown", e => e.key === "Escape" && menu.classList.remove("on"));
+
+// as fotos se movem com o balanço do celular, o dedo ou o mouse
+const limitar = n => Math.max(-.5, Math.min(.5, n));
+function mover(x, y){
+  const t = `scale(1.2) translate(${limitar(x)*-50}px,${limitar(y)*-50}px)`;
+  $("#img").style.transform = t;
+  $("#nome").style.translate = `${limitar(x)*24}px ${limitar(y)*14}px`;  // nome também se move
+}
+mover(0, 0);
+addEventListener("mousemove", e => mover(e.clientX/innerWidth - .5, e.clientY/innerHeight - .5));
+const toque = e => mover(e.touches[0].clientX/innerWidth - .5, e.touches[0].clientY/innerHeight - .5);
+addEventListener("touchstart", toque, {passive:true});
+addEventListener("touchmove", toque, {passive:true});
+
+let base = null;  // posição em que a pessoa está segurando o celular
+function inclinar(e){
+  if (e.gamma === null) return;
+  base = base || {g: e.gamma, b: e.beta};
+  mover((e.gamma - base.g)/25, (e.beta - base.b)/25);
+}
+const ligar = () => addEventListener("deviceorientation", inclinar);
+const Sensor = window.DeviceOrientationEvent;
+if (Sensor && Sensor.requestPermission) {
+  // iPhone: pede permissão no primeiro toque na tela
+  addEventListener("click", () => Sensor.requestPermission().then(r => r === "granted" && ligar()).catch(() => {}), {once:true});
+} else ligar();
+
+// a tela fica parada enquanto a segunda foto aparece
+function revelar(){
+  const t = $("#trava"), percurso = t.offsetHeight - $("#inicio").offsetHeight;
+  const p = Math.max(0, Math.min(1, -t.getBoundingClientRect().top / (percurso * .5)));
+  $("#capa").style.opacity = p;  // surge inteira, cobrindo o nome e a primeira foto
+}
+addEventListener("scroll", revelar, {passive:true});
+addEventListener("resize", revelar);
+revelar();
+</script>
+<dialog id="agenda-cliente">
+  <div class="topo"><b>Agende o seu</b><button data-fechar>✕</button></div>
+  <div id="passo1">
+    <div class="opcoes" id="tipos"></div>
+    <p id="preco">Escolha o tipo de evento.</p>
+    <div class="topo"><button id="ant">‹</button><b id="mes"></b><button id="prox">›</button></div>
+    <div class="grade" id="dias"></div>
+    <input id="cli" placeholder="Seu nome" maxlength="60">
+    <input id="fone" placeholder="Seu WhatsApp" maxlength="20" inputmode="tel">
+    <button class="forte" id="solicitar">Solicitar data</button>
+    <p id="aviso" role="alert"></p>
+  </div>
+  <div id="passo2" hidden>
+    <p id="resumo"></p><p>Chave Pix:</p>
+    <input id="pix" readonly><button id="copiar">Copiar chave</button>
+    <a class="link" id="zap" target="_blank">Enviar comprovante no WhatsApp</a>
+    <p>A data só fica reservada depois da confirmação do DJ.</p>
+  </div>
+</dialog>
+<dialog id="painel">
+  <div class="topo"><b>Painel do DJ</b><button data-fechar>✕</button></div>
+  <div id="login"><input id="email" type="email" placeholder="E-mail"><input id="senha" type="password" placeholder="Senha"><button class="forte" id="entrar">Entrar</button></div>
+  <div id="lista"></div>
+</dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(() => {
+// ===== EDITE: PREÇOS, PIX, WHATSAPP E FIREBASE =====
+const PRECOS = {"Casamentos":1500,"Formaturas":1800,"Festas":800,"Chá revelação":500,"Shows":2500,"Festas privadas":1000,"Evento gospel":900,"15 anos":1200};
+const PIX = "SUA-CHAVE-PIX";
+const WHATS = "5581999999999";
+const FIREBASE = null; // cole aqui o objeto firebaseConfig
+// ===================================================
+let db = null;
+if (FIREBASE && window.firebase) { firebase.initializeApp(FIREBASE); db = firebase.firestore(); }
+
+const el = (tag, txt, fn) => { const e = document.createElement(tag); e.textContent = txt; if (fn) e.onclick = fn; return e; };
+const real = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+const br = d => d.split("-").reverse().join("/");
+const nomes = Object.keys(PRECOS), janela = $("#agenda-cliente");
+let pedida = "", tipo = "", data = "", ocupadas = [], mes = new Date(); mes.setDate(1);
+
+[0,3,6].forEach(ini => {
+  const f = el("div", ""); f.className = "faixa";
+  const linha = nomes.slice(ini).concat(nomes.slice(0, ini));
+  linha.concat(linha).forEach(n => f.append(el("button", n, () => verFoto(n))));
+  $("#faixas").append(f);
+});
+nomes.forEach(n => $("#tipos").append(el("button", n, () => escolher(n))));
+function verFoto(n){
+  // troca a foto atrás dos nomes. "Chá revelação" usa cha-revelacao.jpg
+  const arquivo = n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "-") + ".jpg";
+  const fundo = $(".cena .fundo"), img = new Image();
+  fundo.style.opacity = .2;
+  const mostrar = url => {
+    if (pedida !== arquivo) return;
+    fundo.style.backgroundImage = url;
+    fundo.style.opacity = 1;
+  };
+  pedida = arquivo;
+  img.onload = () => mostrar(`linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)), url("${arquivo}")`);
+  img.onerror = () => mostrar("");  // sem o arquivo, volta à imagem padrão
+  img.src = arquivo;
+}
+function escolher(n){
+  tipo = n;
+  [...$("#tipos").children].forEach(b => b.classList.toggle("sel", b.textContent === n));
+  $("#preco").textContent = n + ": " + real(PRECOS[n]);
+}
+function calendario(){
+  $("#mes").textContent = mes.toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
+  const g = $("#dias"), a = mes.getFullYear(), m = mes.getMonth(), hoje = new Date().setHours(0,0,0,0);
+  g.replaceChildren(..."DSTQQSS".split("").map(x => el("span", x)));
+  for (let i = 0; i < mes.getDay(); i++) g.append(el("span", ""));
+  for (let d = 1; d <= new Date(a, m+1, 0).getDate(); d++){
+    const iso = `${a}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const b = el("button", d, () => { data = iso; calendario(); });
+    b.disabled = new Date(a, m, d) < hoje || ocupadas.includes(iso);
+    if (iso === data) b.className = "sel";
+    g.append(b);
+  }
+}
+async function abrir(n){
+  $("#passo1").hidden = false; $("#passo2").hidden = true; $("#aviso").textContent = "";
+  if (n) escolher(n);
+  calendario(); janela.showModal();
+  if (db) try { ocupadas = (await db.collection("datas").get()).docs.map(d => d.id); calendario(); }
+  catch { $("#aviso").textContent = "Não foi possível carregar as datas ocupadas."; }
+}
+$("#agendar").onclick = () => abrir();
+$("#menu-agenda").addEventListener("click", e => { e.preventDefault(); abrir(); });
+$("#ant").onclick = () => { mes.setMonth(mes.getMonth()-1); calendario(); };
+$("#prox").onclick = () => { mes.setMonth(mes.getMonth()+1); calendario(); };
+$("#solicitar").onclick = async () => {
+  const nome = $("#cli").value.trim(), fone = $("#fone").value.trim();
+  if (!tipo || !data || !nome || !fone || ocupadas.includes(data))
+    return $("#aviso").textContent = "Escolha evento e data livre, e preencha nome e WhatsApp.";
+  $("#solicitar").disabled = true;
+  try {
+    if (db) await db.collection("pedidos").add({nome, fone, tipo, data, valor:PRECOS[tipo], status:"pendente"});
+    const texto = `Olá! Sou ${nome}. Solicitei ${tipo} em ${br(data)}, valor ${real(PRECOS[tipo])}. Segue o comprovante.`;
+    $("#resumo").textContent = `${tipo}, ${br(data)}: ${real(PRECOS[tipo])}`;
+    $("#pix").value = PIX;
+    $("#zap").href = `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`;
+    $("#passo1").hidden = true; $("#passo2").hidden = false;
+  } catch { $("#aviso").textContent = "Não foi possível enviar. Tente novamente."; }
+  $("#solicitar").disabled = false;
+};
+$("#copiar").onclick = () => { $("#pix").select(); navigator.clipboard.writeText(PIX).then(() => $("#copiar").textContent = "Chave copiada"); };
+document.querySelectorAll("[data-fechar]").forEach(b => b.onclick = () => b.closest("dialog").close());
+
+// painel do DJ: abra o site com #dj no final do endereço
+async function listar(){
+  try {
+    const r = await db.collection("pedidos").where("status","==","pendente").get();
+    $("#lista").replaceChildren(el("p", r.size ? "Pedidos pendentes:" : "Nenhum pedido pendente."));
+    r.forEach(doc => {
+      const p = doc.data();
+      $("#lista").append(el("p", `${br(p.data)} | ${p.tipo} | ${p.nome} | ${p.fone} | ${real(p.valor)}`),
+        el("button", "Aceitar", async () => {
+          const lote = db.batch();
+          lote.set(db.collection("datas").doc(p.data), {pedido:doc.id});
+          lote.update(doc.ref, {status:"aceito"});
+          try { await lote.commit(); listar(); } catch { alert("Essa data já foi aceita para outro pedido."); }
+        }),
+        el("button", "Recusar", async () => { await doc.ref.update({status:"recusado"}); listar(); }));
+    });
+  } catch { $("#lista").textContent = "Esta conta não tem permissão."; }
+}
+$("#entrar").onclick = async () => {
+  try { await firebase.auth().signInWithEmailAndPassword($("#email").value, $("#senha").value); $("#login").hidden = true; listar(); }
+  catch { $("#lista").textContent = "E-mail ou senha incorretos."; }
+};
+function painel(){
+  if (location.hash !== "#dj") return;
+  if (!db) { $("#login").hidden = true; $("#lista").textContent = "Configure o Firebase para usar o painel."; }
+  $("#painel").showModal();
+}
+addEventListener("hashchange", painel); painel();
+})();
+</script>
+</body>
+</html>
