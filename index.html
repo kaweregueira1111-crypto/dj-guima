@@ -18,11 +18,16 @@ header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;
 .logo{font-weight:900;font-size:36px;letter-spacing:-3px}
 .abrir{background:none;border:0;color:inherit;font:900 30px Montserrat,Arial,sans-serif;cursor:pointer}
 
-nav{position:fixed;inset:0;background:var(--fg);color:var(--bg);z-index:30;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;clip-path:inset(0 0 100% 0);visibility:hidden;transition:.6s cubic-bezier(.7,0,.2,1)}
-nav.on{clip-path:inset(0);visibility:visible}
-nav a{font-size:clamp(40px,9vw,100px);font-weight:900;line-height:1.1;transition:padding .3s}
-nav a:hover{padding-left:30px}
+nav{position:fixed;inset:0;background:radial-gradient(circle at 80% 20%,rgba(29,106,114,.35),transparent 55%),rgba(2,3,7,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--fg);z-index:30;display:flex;flex-direction:column;justify-content:center;padding:0 10vw;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
+nav.on{opacity:1;visibility:visible}
+nav a{font-size:clamp(40px,9vw,100px);font-weight:900;line-height:1.1;opacity:0;transform:translateX(90px);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,color .25s ease}
+nav.on a{opacity:1;transform:translateX(0)}
+nav.on a:nth-of-type(1){transition-delay:.08s}
+nav.on a:nth-of-type(2){transition-delay:.18s}
+nav.on a:nth-of-type(3){transition-delay:.28s}
+nav a:hover{color:#38bdf8;transform:translateX(14px)}
 nav button{position:absolute;top:32px;right:5vw}
+
 
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 5vw 40px;position:relative}
 .palco{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%}
@@ -430,7 +435,7 @@ addEventListener("resize", () => { criarCeu(); if (parado) requestAnimationFrame
 const EVENTOS = ["Casamentos","Formaturas","Festas","Chá revelação","Shows","Festas privadas","Evento gospel","15 anos"];
 const HORA = 150, COMBO_HORAS = 4, COMBO = 550;  // transporte é combinado à parte
 const PIX = "SUA-CHAVE-PIX";
-const WHATS = "5581999999999";
+const WHATS = "5581988001450";
 const FIREBASE = null; // cole aqui o objeto firebaseConfig
 // ===================================================
 let db = null;
