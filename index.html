@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0e14;--fg:#f4f2ec;--linha:#3a3b42;--f:200px}
+:root{--bg:#020307;--fg:#f4f2ec;--linha:#3a3b42;--f:200px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:Montserrat,Arial,sans-serif}
@@ -63,12 +63,25 @@ footer{padding:40px 5vw;border-top:1px solid var(--linha)}
 }
 @keyframes flutua{from{translate:-8px 0}to{translate:8px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.nebulosa{position:fixed;inset:-20%;z-index:-2;pointer-events:none;
-  background:radial-gradient(ellipse 45% 30% at 20% 28%,rgba(88,80,180,.24),transparent 70%),
-    radial-gradient(ellipse 40% 35% at 82% 68%,rgba(40,100,165,.20),transparent 70%),
-    radial-gradient(ellipse 60% 18% at 50% 52%,rgba(130,110,190,.10),transparent 70%);
-  animation:nebula 40s ease-in-out infinite alternate}
-@keyframes nebula{to{transform:translate(6%,-5%) rotate(12deg) scale(1.12)}}
+/* fundo preto azulado, estrelas e detalhes ouro */
+.nebulosa{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-2;pointer-events:none;background-color:#020307;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 14%,#FFFFFF,transparent),
+    radial-gradient(1.8px 1.8px at 28% 8%,#FEF08A,transparent),
+    radial-gradient(1px 1px at 45% 22%,#E2E8F0,transparent),
+    radial-gradient(2px 2px at 74% 16%,#FACC15,transparent),
+    radial-gradient(1.2px 1.2px at 89% 29%,#FFFFFF,transparent),
+    radial-gradient(1.5px 1.5px at 19% 46%,#FDE047,transparent),
+    radial-gradient(1px 1px at 63% 41%,#FFFFFF,transparent),
+    radial-gradient(1.8px 1.8px at 84% 58%,#FEF08A,transparent),
+    radial-gradient(1.2px 1.2px at 34% 68%,#FFFFFF,transparent),
+    radial-gradient(2px 2px at 52% 82%,#FACC15,transparent),
+    radial-gradient(1px 1px at 15% 88%,#E2E8F0,transparent),
+    radial-gradient(1.5px 1.5px at 79% 92%,#FFFFFF,transparent),
+    radial-gradient(ellipse 65% 38% at 50% 6%,rgba(250,204,21,.11) 0%,transparent 70%),
+    radial-gradient(ellipse 80% 55% at 20% 45%,rgba(12,24,48,.55) 0%,transparent 75%),
+    radial-gradient(ellipse 80% 55% at 85% 75%,rgba(10,20,42,.5) 0%,transparent 75%),
+    linear-gradient(180deg,#060a14 0%,#03050a 48%,#010204 100%)}
 #estrelas{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-1;pointer-events:none}
 .eventos{padding:40px 0 90px;overflow:hidden;text-align:center}
 .cena{position:relative}
@@ -120,6 +133,27 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 h1{transition:translate .3s ease-out}
 .foto{width:min(580px,74vw)}
 @media(max-width:700px){.foto{width:74vw;max-height:46svh}}
+/* visual da agenda */
+#agenda-cliente{padding:0 22px 22px;border-radius:24px;border:1px solid rgba(150,160,255,.28);background:linear-gradient(165deg,#1b1d3a,#101119 45%);box-shadow:0 24px 80px rgba(60,70,220,.35)}
+#agenda-cliente::backdrop{background:rgba(5,6,14,.75);backdrop-filter:blur(8px)}
+.titulo{position:sticky;top:0;z-index:2;margin:0 -22px;padding:18px 22px;background:#1b1d3a;font-size:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+#agenda-cliente h3{font-size:14px;margin:22px 0 10px}
+#agenda-cliente button,#agenda-cliente input,#agenda-cliente .link{border-radius:12px;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05);transition:background .2s}
+#agenda-cliente .titulo button{border-radius:50%;width:38px;height:38px}
+#agenda-cliente .opcoes{gap:8px;margin:0}#agenda-cliente .opcoes button{border-radius:30px;padding:9px 15px;font-size:13px}
+#agenda-cliente input{padding:14px;text-align:left}
+.passos{display:flex;align-items:center;gap:10px}
+#agenda-cliente .passos button{width:52px;height:52px;font-size:22px}
+#agenda-cliente #horas{margin:0;text-align:center;font-size:22px;height:52px}
+#preco{display:flex;flex-direction:column;text-align:center;padding:16px;margin-top:12px;border-radius:16px;background:linear-gradient(120deg,rgba(72,80,220,.45),rgba(130,70,210,.3))}
+#preco strong{font-size:34px}#preco small{opacity:.75}
+#mes{text-transform:capitalize}
+#agenda-cliente .grade{text-align:center;gap:6px}.grade span{font-size:12px;opacity:.5}
+#agenda-cliente .grade button{aspect-ratio:1;padding:0;border-radius:50%}
+#agenda-cliente button.sel,#agenda-cliente button.forte,#agenda-cliente .link{background:linear-gradient(120deg,#4b55e8,#8a4be0);color:#fff;border-color:transparent}
+#agenda-cliente #solicitar{width:100%;padding:16px;margin-top:10px;font-size:16px}
+#passo2{text-align:center;padding-top:10px}
+#agenda-cliente #qual[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -255,14 +289,57 @@ function revelar(){
 addEventListener("scroll", revelar, {passive:true});
 addEventListener("resize", revelar);
 revelar();
+
+// estrelas piscando e estrelas cadentes
+const tela = $("#estrelas"), c = tela.getContext("2d");
+const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let estrelas = [], cadente = null, L = 0, A = 0;
+function criarCeu(){
+  if (tela.clientWidth === L && tela.clientHeight === A) return;
+  L = tela.width = tela.clientWidth; A = tela.height = tela.clientHeight;
+  estrelas = Array.from({length: Math.min(220, Math.round(L*A/5000))}, () => ({
+    x: Math.random()*L, y: Math.random()*A, r: Math.pow(Math.random(),3)*1.3 + .3, f: Math.random()*6.3,
+    cor: ["#FFFFFF","#E2E8F0","#FEF08A","#FACC15"][Math.floor(Math.random()*4)]
+  }));
+}
+function desenhar(t){
+  c.clearRect(0,0,L,A);
+  for (const e of estrelas){
+    c.globalAlpha = (.65 + .35*Math.sin(t/1400 + e.f)) * Math.min(1, e.r);
+    c.fillStyle = e.cor;
+    const y = (((e.y + (parado ? 0 : t*e.r*.003 - scrollY*e.r*.15)) % A) + A) % A;
+    c.beginPath(); c.arc(e.x, y, e.r, 0, 6.3); c.fill();
+  }
+  if (!cadente && !parado && Math.random() < .004) cadente = {x: Math.random()*L, y: Math.random()*A*.4, v: 1};
+  if (cadente){
+    const {x, y, v} = cadente;
+    const g = c.createLinearGradient(x, y, x-180, y-90);
+    g.addColorStop(0,"#FEF08A"); g.addColorStop(1,"transparent");
+    c.globalAlpha = v; c.strokeStyle = g; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(x,y); c.lineTo(x-180,y-90); c.stroke();
+    cadente.x += 9; cadente.y += 4.5; cadente.v -= .015;
+    if (cadente.v <= 0) cadente = null;
+  }
+  if (!parado) requestAnimationFrame(desenhar);
+}
+criarCeu(); requestAnimationFrame(desenhar);
+addEventListener("resize", () => { criarCeu(); if (parado) requestAnimationFrame(desenhar); });
 </script>
 <dialog id="agenda-cliente">
-  <div class="topo"><b>Agende o seu</b><button data-fechar>✕</button></div>
+  <div class="topo titulo"><b>Agende o seu</b><button data-fechar aria-label="Fechar">✕</button></div>
   <div id="passo1">
+    <h3>Qual é o evento?</h3>
     <div class="opcoes" id="tipos"></div>
-    <p id="preco">Escolha o tipo de evento.</p>
+    <input id="qual" placeholder="Qual é o evento?" maxlength="60" hidden>
+    <p><small>Estrutura: 2 caixas de som, mesa de som, 2 microfones sem fio, máquina de fumaça e iluminação.</small></p>
+    <h3>Quantas horas?</h3>
+    <div class="passos"><button id="menos" aria-label="Menos uma hora">−</button><input id="horas" type="number" min="1" max="12" value="4" inputmode="numeric" aria-label="Horas"><button id="mais" aria-label="Mais uma hora">+</button></div>
+    <p id="preco" aria-live="polite"></p>
+    <h3>Escolha a data</h3>
     <div class="topo"><button id="ant">‹</button><b id="mes"></b><button id="prox">›</button></div>
     <div class="grade" id="dias"></div>
+    <h3>Seus dados</h3>
+    <input id="local" placeholder="Bairro e cidade do evento" maxlength="100">
     <input id="cli" placeholder="Seu nome" maxlength="60">
     <input id="fone" placeholder="Seu WhatsApp" maxlength="20" inputmode="tel">
     <button class="forte" id="solicitar">Solicitar data</button>
@@ -286,7 +363,8 @@ revelar();
 <script>
 (() => {
 // ===== EDITE: PREÇOS, PIX, WHATSAPP E FIREBASE =====
-const PRECOS = {"Casamentos":1500,"Formaturas":1800,"Festas":800,"Chá revelação":500,"Shows":2500,"Festas privadas":1000,"Evento gospel":900,"15 anos":1200};
+const EVENTOS = ["Casamentos","Formaturas","Festas","Chá revelação","Shows","Festas privadas","Evento gospel","15 anos"];
+const HORA = 150, COMBO_HORAS = 4, COMBO = 550;  // transporte é combinado à parte
 const PIX = "SUA-CHAVE-PIX";
 const WHATS = "5581999999999";
 const FIREBASE = null; // cole aqui o objeto firebaseConfig
@@ -297,7 +375,7 @@ if (FIREBASE && window.firebase) { firebase.initializeApp(FIREBASE); db = fireba
 const el = (tag, txt, fn) => { const e = document.createElement(tag); e.textContent = txt; if (fn) e.onclick = fn; return e; };
 const real = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 const br = d => d.split("-").reverse().join("/");
-const nomes = Object.keys(PRECOS), janela = $("#agenda-cliente");
+const nomes = EVENTOS, janela = $("#agenda-cliente");
 let pedida = "", tipo = "", data = "", ocupadas = [], mes = new Date(); mes.setDate(1);
 
 [0,3,6].forEach(ini => {
@@ -306,7 +384,7 @@ let pedida = "", tipo = "", data = "", ocupadas = [], mes = new Date(); mes.setD
   linha.concat(linha).forEach(n => f.append(el("button", n, () => verFoto(n))));
   $("#faixas").append(f);
 });
-nomes.forEach(n => $("#tipos").append(el("button", n, () => escolher(n))));
+[...nomes, "Outro"].forEach(n => $("#tipos").append(el("button", n, () => escolher(n))));
 function verFoto(n){
   // troca a foto atrás dos nomes. "Chá revelação" usa cha-revelacao.jpg
   const arquivo = n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "-") + ".jpg";
@@ -324,9 +402,19 @@ function verFoto(n){
 }
 function escolher(n){
   tipo = n;
+  $("#qual").hidden = n !== "Outro";
   [...$("#tipos").children].forEach(b => b.classList.toggle("sel", b.textContent === n));
-  $("#preco").textContent = n + ": " + real(PRECOS[n]);
 }
+const horas = () => Math.max(1, Math.min(12, parseInt($("#horas").value) || 1));
+const total = h => Math.floor(h / COMBO_HORAS) * COMBO + (h % COMBO_HORAS) * HORA;
+function calcular(){
+  $("#preco").innerHTML = `<small>${horas()}h de som</small><strong>${real(total(horas()))}</strong><small>+ taxa de transporte (depende da distância)</small>`;
+}
+$("#horas").oninput = calcular;
+$("#horas").onchange = () => { $("#horas").value = horas(); calcular(); };
+calcular();
+$("#menos").onclick = () => { $("#horas").value = Math.max(1, horas() - 1); calcular(); };
+$("#mais").onclick = () => { $("#horas").value = Math.min(12, horas() + 1); calcular(); };
 function calendario(){
   $("#mes").textContent = mes.toLocaleDateString("pt-BR", {month:"long", year:"numeric"});
   const g = $("#dias"), a = mes.getFullYear(), m = mes.getMonth(), hoje = new Date().setHours(0,0,0,0);
@@ -352,14 +440,15 @@ $("#menu-agenda").addEventListener("click", e => { e.preventDefault(); abrir(); 
 $("#ant").onclick = () => { mes.setMonth(mes.getMonth()-1); calendario(); };
 $("#prox").onclick = () => { mes.setMonth(mes.getMonth()+1); calendario(); };
 $("#solicitar").onclick = async () => {
-  const nome = $("#cli").value.trim(), fone = $("#fone").value.trim();
-  if (!tipo || !data || !nome || !fone || ocupadas.includes(data))
-    return $("#aviso").textContent = "Escolha evento e data livre, e preencha nome e WhatsApp.";
+  const nome = $("#cli").value.trim(), fone = $("#fone").value.trim(), local = $("#local").value.trim(), h = horas();
+  const evento = tipo === "Outro" ? $("#qual").value.trim() : tipo;
+  if (!evento || !data || !nome || !fone || !local || ocupadas.includes(data))
+    return $("#aviso").textContent = "Escolha evento e data livre, e preencha local, nome e WhatsApp.";
   $("#solicitar").disabled = true;
   try {
-    if (db) await db.collection("pedidos").add({nome, fone, tipo, data, valor:PRECOS[tipo], status:"pendente"});
-    const texto = `Olá! Sou ${nome}. Solicitei ${tipo} em ${br(data)}, valor ${real(PRECOS[tipo])}. Segue o comprovante.`;
-    $("#resumo").textContent = `${tipo}, ${br(data)}: ${real(PRECOS[tipo])}`;
+    if (db) await db.collection("pedidos").add({nome, fone, tipo:evento, data, valor:total(h), horas:h, local, status:"pendente"});
+    const texto = `Olá! Sou ${nome}. Solicitei ${evento} em ${br(data)}, ${h}h, local: ${local}. Valor ${real(total(h))} + transporte. Segue o comprovante.`;
+    $("#resumo").textContent = `${evento}, ${br(data)}, ${h}h: ${real(total(h))}. A taxa de transporte é combinada à parte.`;
     $("#pix").value = PIX;
     $("#zap").href = `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`;
     $("#passo1").hidden = true; $("#passo2").hidden = false;
@@ -376,7 +465,7 @@ async function listar(){
     $("#lista").replaceChildren(el("p", r.size ? "Pedidos pendentes:" : "Nenhum pedido pendente."));
     r.forEach(doc => {
       const p = doc.data();
-      $("#lista").append(el("p", `${br(p.data)} | ${p.tipo} | ${p.nome} | ${p.fone} | ${real(p.valor)}`),
+      $("#lista").append(el("p", `${br(p.data)} | ${p.tipo} | ${p.horas}h | ${p.local} | ${p.nome} | ${p.fone} | ${real(p.valor)}`),
         el("button", "Aceitar", async () => {
           const lote = db.batch();
           lote.set(db.collection("datas").doc(p.data), {pedido:doc.id});
