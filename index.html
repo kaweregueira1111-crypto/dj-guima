@@ -308,17 +308,6 @@ palco.addEventListener("pointermove", moverPeloPonteiro, {passive:true});
 palco.addEventListener("pointerleave", () => {
   if (fonteMovimento !== "sensor") mover(0, 0);
 }, {passive:true});
-function moverPeloToque(e){
-  if (!e.touches || !e.touches.length) return;
-  const t = e.touches[0];
-  fonteMovimento = "toque";
-  mover(t.clientX/innerWidth - .5, t.clientY/innerHeight - .5);
-}
-palco.addEventListener("touchstart", moverPeloToque, {passive:true});
-palco.addEventListener("touchmove", moverPeloToque, {passive:true});
-palco.addEventListener("touchend", () => {
-  if (fonteMovimento === "toque") mover(0, 0);
-}, {passive:true});
 
 function inclinacao(e){
   if (e.gamma == null || e.beta == null) return;
@@ -326,6 +315,7 @@ function inclinacao(e){
   fonteMovimento = "sensor";
   mover((e.gamma-baseInclinacao.gamma)/75, (e.beta-baseInclinacao.beta)/75);
 }
+
 const botaoMovimento = $("#ativar-movimento");
 if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
   // iPhone/iPad: o Safari só libera o giroscópio após um toque explícito.
