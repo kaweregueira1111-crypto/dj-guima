@@ -18,18 +18,15 @@ header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;
 .logo{font-weight:900;font-size:36px;letter-spacing:-3px}
 .abrir{background:none;border:0;color:inherit;font:900 30px Montserrat,Arial,sans-serif;cursor:pointer}
 
-html{scroll-behavior:smooth}
-nav{position:fixed;inset:0;background:#05060b;z-index:999;display:flex;flex-direction:column;justify-content:center;padding:80px 7vw 40px;opacity:0;pointer-events:none;transition:opacity .3s ease}
-nav.on{opacity:1;pointer-events:auto}
-nav a{display:flex;align-items:baseline;gap:22px;width:100%;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:clamp(26px,6.5vw,44px);font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none;opacity:0;transform:translateX(-85px);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .5s ease,color .2s;will-change:transform,opacity}
-nav a::before{content:attr(data-num);font-size:13px;font-weight:700;color:rgba(255,255,255,.65);min-width:24px;font-family:Georgia,serif}
-nav.animar a{opacity:1;transform:translateX(0)}
-nav.animar a:nth-of-type(1){transition-delay:.05s}
-nav.animar a:nth-of-type(2){transition-delay:.16s}
-nav.animar a:nth-of-type(3){transition-delay:.27s}
-nav a:active,nav a:hover{color:#38bdf8}
-nav button{position:absolute;top:28px;right:6vw;background:none;border:0;color:#fff;font-size:32px;font-weight:400;cursor:pointer;line-height:1}
-
+nav{position:fixed;inset:0;background:radial-gradient(circle at 80% 20%,rgba(29,106,114,.35),transparent 55%),rgba(2,3,7,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--fg);z-index:30;display:flex;flex-direction:column;justify-content:center;padding:0 10vw;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s}
+nav.on{opacity:1;visibility:visible}
+nav a{font-size:clamp(40px,9vw,100px);font-weight:900;line-height:1.1;opacity:0;transform:translateX(90px);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease,color .25s ease}
+nav.on a{opacity:1;transform:translateX(0)}
+nav.on a:nth-of-type(1){transition-delay:.08s}
+nav.on a:nth-of-type(2){transition-delay:.18s}
+nav.on a:nth-of-type(3){transition-delay:.28s}
+nav a:hover{color:#38bdf8;transform:translateX(14px)}
+nav button{position:absolute;top:32px;right:5vw}
 
 
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 5vw 40px;position:relative}
@@ -193,15 +190,15 @@ h1{transition:translate .3s ease-out}
 <header>
   <a class="logo" href="#inicio"></a>
   <button class="abrir" id="abrir">☰ MENU</button>
-<nav id="menu">
-  <button id="fechar" aria-label="Fechar menu">✕</button>
-  <a href="#inicio" data-num="I" onclick="fecharMenu()">INÍCIO</a>
-  <a href="#eventos" data-num="II" onclick="fecharMenu()">AGENDA</a>
-  <a href="#perfil" data-num="III" onclick="fecharMenu()">INSTAGRAM</a>
-  <span id="menu-agenda" hidden></span>
-  <span id="insta" hidden></span>
-</nav>
+</header>
+<button class="ativar-movimento" id="ativar-movimento" type="button">tenha uma melhor imersão</button>
 
+<nav id="menu">
+  <button class="abrir" id="fechar">✕ FECHAR</button>
+  <a href="#inicio">Início</a>
+  <a href="#" id="menu-agenda">Agenda</a>
+  <a id="insta" target="_blank">Instagram</a>
+</nav>
 
 <main>
   <div class="trava" id="trava">
@@ -291,12 +288,12 @@ addEventListener("keydown", e => e.key === "Escape" && menu.classList.remove("on
 // Sensores que funcionam sem permissão explícita são usados automaticamente.
 // Em iPhone/iPad, o Safari bloqueia a inclinação física sem autorização; nesses
 // aparelhos, o efeito acompanha o dedo como alternativa sem pedir permissão.
-const limitar = n => Math.max(-.40, Math.min(.40, n));
+const limitar = n => Math.max(-.22, Math.min(.22, n));
 let fonteMovimento = "toque", baseInclinacao = null, sensorAtivo = false;
 function mover(x, y){
   x = limitar(x); y = limitar(y);
-  $("#img").style.transform = `scale(1.25) translate(${-x*60}px,${-y*60}px)`;
-  $("#nome").style.translate = `${x*30}px ${y*18}px`;
+  $("#img").style.transform = `scale(1.2) translate(${-x*50}px,${-y*50}px)`;
+  $("#nome").style.translate = `${x*24}px ${y*14}px`;
 }
 mover(0, 0);
 
@@ -311,14 +308,24 @@ palco.addEventListener("pointermove", moverPeloPonteiro, {passive:true});
 palco.addEventListener("pointerleave", () => {
   if (fonteMovimento !== "sensor") mover(0, 0);
 }, {passive:true});
+function moverPeloToque(e){
+  if (!e.touches || !e.touches.length) return;
+  const t = e.touches[0];
+  fonteMovimento = "toque";
+  mover(t.clientX/innerWidth - .5, t.clientY/innerHeight - .5);
+}
+palco.addEventListener("touchstart", moverPeloToque, {passive:true});
+palco.addEventListener("touchmove", moverPeloToque, {passive:true});
+palco.addEventListener("touchend", () => {
+  if (fonteMovimento === "toque") mover(0, 0);
+}, {passive:true});
 
 function inclinacao(e){
   if (e.gamma == null || e.beta == null) return;
   if (!baseInclinacao) baseInclinacao = {gamma:e.gamma, beta:e.beta};
   fonteMovimento = "sensor";
-  mover((e.gamma-baseInclinacao.gamma)/35, (e.beta-baseInclinacao.beta)/35);
+  mover((e.gamma-baseInclinacao.gamma)/75, (e.beta-baseInclinacao.beta)/75);
 }
-
 const botaoMovimento = $("#ativar-movimento");
 if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
   // iPhone/iPad: o Safari só libera o giroscópio após um toque explícito.
@@ -555,29 +562,6 @@ function painel(){
 }
 addEventListener("hashchange", painel); painel();
 })();
-const menuEl = document.getElementById("menu");
-const btnAbrirMenu = document.getElementById("abrir");
-const btnFecharMenu = document.getElementById("fechar");
-
-if (btnAbrirMenu && menuEl) {
-  btnAbrirMenu.addEventListener("click", () => {
-    menuEl.classList.add("on");
-    requestAnimationFrame(() => {
-      setTimeout(() => menuEl.classList.add("animar"), 30);
-    });
-  });
-}
-
-function fecharMenu() {
-  if (menuEl) {
-    menuEl.classList.remove("animar");
-    menuEl.classList.remove("on");
-  }
-}
-
-if (btnFecharMenu) {
-  btnFecharMenu.addEventListener("click", fecharMenu);
-}
 </script>
 </body>
 </html>
