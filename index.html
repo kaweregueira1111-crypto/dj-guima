@@ -65,7 +65,12 @@ footer{padding:40px 5vw;border-top:1px solid var(--linha)}
   .item:active{background:#fff;color:#111;padding-left:14px;padding-right:14px}
 }
 @keyframes flutua{from{translate:-8px 0}to{translate:8px 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  /* Os letreiros horizontais continuam ativos: são parte essencial da seção. */
+  .faixa{animation:andar 44s linear infinite!important;animation-play-state:running!important}
+  .faixa:nth-child(2){animation-direction:reverse!important}
+}
 /* fundo preto azulado, estrelas e detalhes ouro */
 .nebulosa{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-2;pointer-events:none;background-color:#020307;
   background-image:
@@ -90,10 +95,10 @@ footer{padding:40px 5vw;border-top:1px solid var(--linha)}
 .cena{position:relative}
 .cena .fundo{width:min(1200px,76vw);height:clamp(420px,80vh,800px);margin:auto;background:url("tour.jpg") center/cover,linear-gradient(160deg,#101a6b,#3b3fd0 55%,#0b0d2a)}
 .faixas{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3vw}
-.faixa{display:flex;width:max-content;animation:andar 40s linear infinite;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.faixa{display:flex;flex:0 0 max-content;width:max-content;animation:andar 44s linear infinite;animation-play-state:running;will-change:transform;backface-visibility:hidden}
 .faixa:nth-child(2){animation-direction:reverse}
 .faixa button{background:none;border:0;cursor:pointer;touch-action:pan-y; -webkit-tap-highlight-color:transparent;white-space:nowrap;padding:0 .45em;font:700 clamp(64px,9vw,130px)/1.25 Poppins,Arial,sans-serif;color:transparent;-webkit-text-stroke:3px #fff;letter-spacing:.03em;text-transform:uppercase}
-@keyframes andar{to{transform:translateX(-50%)}}
+@keyframes andar{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .agendar{position:relative;margin-top:6px;border:0;cursor:pointer;padding:0 44px;font:700 20px Montserrat,Arial,sans-serif;display:inline-flex}
 dialog{margin:auto;width:min(460px,94vw);max-height:90dvh;padding:24px;background:#14151d;color:#f4f2ec;border:1px solid #3a3b42}
 dialog::backdrop{background:rgba(0,0,0,.8)}
@@ -133,11 +138,11 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 #img2{width:100%;height:100%;background:url("foto2.jpg") center/cover,linear-gradient(135deg,#0f2f3f,#1d6a72 55%,#d9a441);transition:transform .3s ease-out}
 .faixas{filter:drop-shadow(0 0 6px rgba(0,0,0,.7))}
 @media(max-width:700px){
-  .faixa{animation-duration:26s!important;animation-play-state:running!important}
+  .faixa{animation-duration:44s!important;animation-play-state:running!important}
   .faixa button{-webkit-text-stroke-width:2px;font-size:clamp(48px,13vw,68px);padding:0 .35em}
 }
 @media(hover:none), (pointer:coarse){
-  .faixa{animation-play-state:running!important}
+  .faixa{animation-play-state:running!important;pointer-events:auto}
 }
 h1{transition:translate .3s ease-out}
 .foto{width:min(580px,74vw)}
@@ -273,7 +278,7 @@ addEventListener("keydown", e => e.key === "Escape" && menu.classList.remove("on
 // Sensores que funcionam sem permissão explícita são usados automaticamente.
 // Em iPhone/iPad, o Safari bloqueia a inclinação física sem autorização; nesses
 // aparelhos, o efeito acompanha o dedo como alternativa sem pedir permissão.
-const limitar = n => Math.max(-.5, Math.min(.5, n));
+const limitar = n => Math.max(-.22, Math.min(.22, n));
 let fonteMovimento = "toque", baseInclinacao = null, sensorAtivo = false;
 function mover(x, y){
   x = limitar(x); y = limitar(y);
@@ -309,7 +314,7 @@ function inclinacao(e){
   if (e.gamma == null || e.beta == null) return;
   if (!baseInclinacao) baseInclinacao = {gamma:e.gamma, beta:e.beta};
   fonteMovimento = "sensor";
-  mover((e.gamma-baseInclinacao.gamma)/35, (e.beta-baseInclinacao.beta)/35);
+  mover((e.gamma-baseInclinacao.gamma)/75, (e.beta-baseInclinacao.beta)/75);
 }
 const botaoMovimento = $("#ativar-movimento");
 if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
