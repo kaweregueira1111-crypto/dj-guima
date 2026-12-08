@@ -28,7 +28,8 @@ nav button{position:absolute;top:32px;right:5vw}
 .palco{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%}
 h1{font-size:var(--f);font-weight:900;line-height:.8;height:.8em;white-space:nowrap;position:relative;z-index:2;pointer-events:none;
   background:linear-gradient(#fff .53em,rgba(255,255,255,.6) .53em);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sobe 1s both}
-.foto{width:min(790px,90vw);aspect-ratio:1.64;margin-top:calc(var(--f) * -.27);overflow:hidden;background:linear-gradient(135deg,#243b55,#6b2d5c 55%,#c4572e);animation:abre 1.2s .2s both}
+.foto{width:min(790px,90vw);aspect-ratio:4/3;margin-top:calc(var(--f) * -.27);overflow:hidden;animation:abre 1.2s .2s both}
+  
 .foto div{width:100%;height:100%;background:url("foto.png") center/contain no-repeat;transition:transform .3s ease-out;transform:scale(1)}
 .ativar-movimento{display:none;position:fixed;top:68px;right:5vw;z-index:21;padding:6px 10px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(2,3,7,.48);color:rgba(255,255,255,.68);font:500 9px Montserrat,Arial,sans-serif;letter-spacing:.025em;cursor:pointer;opacity:.78;transition:opacity .2s,border-color .2s}
 .ativar-movimento:active,.ativar-movimento:hover{opacity:1;border-color:rgba(255,255,255,.42)}
