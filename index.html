@@ -131,7 +131,7 @@ header .abrir{position:fixed;right:5vw;top:32px;z-index:20;mix-blend-mode:differ
 footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 .tambem{font-size:12px;opacity:.55;border:1px solid var(--linha);border-radius:20px;padding:8px 16px}
 .tambem:hover{opacity:1}
-.trava{height:160svh}
+.trava{height:200svh}
 .trava .hero{position:sticky;top:0;height:100svh}
 .foto{position:relative}
 .bloco{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -341,13 +341,15 @@ if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermis
 // a tela fica parada enquanto a segunda foto aparece
 function revelar(){
   const t = $("#trava"), percurso = t.offsetHeight - $("#inicio").offsetHeight;
-  const p = Math.max(0, Math.min(1, -t.getBoundingClientRect().top / (percurso * 1.15)));
+  const bruto = -t.getBoundingClientRect().top / percurso;
+  const p = Math.max(0, Math.min(1, (bruto - 0.1) / 0.55));
   const suave = p * p * (3 - 2 * p);
   $("#capa").style.opacity = suave;
   $("#capa").style.transform = `translateY(${(1 - suave) * 40}px) scale(${1.04 - suave * 0.04})`;
-  $(".bloco").style.opacity = 1 - suave;
-
+  $("#nome").style.opacity = 1 - suave;
+  $(".foto").style.opacity = 1 - suave;
 }
+
 addEventListener("scroll", revelar, {passive:true});
 addEventListener("resize", revelar);
 revelar();
