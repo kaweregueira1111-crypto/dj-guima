@@ -309,16 +309,17 @@ palco.addEventListener("pointerleave", () => {
   if (fonteMovimento !== "sensor") mover(0, 0);
 }, {passive:true});
 function moverPeloToque(e){
-  if (!e.touches || !e.touches.length) return;
-  const t = e.touches[0];
+  if (!e.touches.length) return;
+  if (fonteMovimento === "sensor") return;
   fonteMovimento = "toque";
+  const t = e.touches[0];
   mover(t.clientX/innerWidth - .5, t.clientY/innerHeight - .5);
 }
-palco.addEventListener("touchstart", moverPeloToque, {passive:true});
 palco.addEventListener("touchmove", moverPeloToque, {passive:true});
 palco.addEventListener("touchend", () => {
-  if (fonteMovimento === "toque") mover(0, 0);
+  if (fonteMovimento !== "sensor") mover(0, 0);
 }, {passive:true});
+
 
 function inclinacao(e){
   if (e.gamma == null || e.beta == null) return;
