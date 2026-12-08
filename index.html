@@ -29,7 +29,7 @@ nav button{position:absolute;top:32px;right:5vw}
 h1{font-size:var(--f);font-weight:900;line-height:.8;height:.8em;white-space:nowrap;position:relative;z-index:2;pointer-events:none;
   background:linear-gradient(#fff .53em,rgba(255,255,255,.6) .53em);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sobe 1s both}
 .foto{width:min(790px,90vw);aspect-ratio:1.64;margin-top:calc(var(--f) * -.27);overflow:hidden;background:linear-gradient(135deg,#243b55,#6b2d5c 55%,#c4572e);animation:abre 1.2s .2s both}
-.foto div{width:100%;height:100%;background:url("foto.jpg") center/cover;transition:transform .3s ease-out;transform:scale(1.08)}
+.foto div{width:100%;height:100%;background:url("foto.png") center/cover;transition:transform .3s ease-out;transform:scale(1.08)}
 .ativar-movimento{display:none;position:fixed;top:68px;right:5vw;z-index:21;padding:6px 10px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(2,3,7,.48);color:rgba(255,255,255,.68);font:500 9px Montserrat,Arial,sans-serif;letter-spacing:.025em;cursor:pointer;opacity:.78;transition:opacity .2s,border-color .2s}
 .ativar-movimento:active,.ativar-movimento:hover{opacity:1;border-color:rgba(255,255,255,.42)}
 @media(max-width:700px){.ativar-movimento{top:58px;right:5vw}}
@@ -135,7 +135,7 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .foto{position:relative}
 .bloco{width:100%;display:flex;flex-direction:column;align-items:center}
 .capa{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:0;pointer-events:none}
-#img2{width:100%;height:100%;background:url("foto2.jpg") center/cover,linear-gradient(135deg,#0f2f3f,#1d6a72 55%,#d9a441);transition:transform .3s ease-out}
+#img2{width:100%;height:100%;background:url("foto2.png") center/cover,linear-gradient(135deg,#0f2f3f,#1d6a72 55%,#d9a441);transition:transform .3s ease-out}
 .faixas{filter:drop-shadow(0 0 6px rgba(0,0,0,.7))}
 @media(max-width:700px){
   .faixa{animation-duration:44s!important;animation-play-state:running!important}
@@ -232,7 +232,7 @@ const DJ = {
   arroba: "djguima",
   instagram: "https://instagram.com/"
 };
-// A foto: coloque um arquivo "foto.jpg" na mesma pasta.
+// A foto: coloque um arquivo "foto.png" na mesma pasta.
 // ===================================
 
 const $ = s => document.querySelector(s);
