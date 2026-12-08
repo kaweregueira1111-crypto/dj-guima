@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#020307;--fg:#f4f2ec;--linha:#3a3b42;--f:200px}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:Montserrat,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -30,6 +30,9 @@ h1{font-size:var(--f);font-weight:900;line-height:.8;height:.8em;white-space:now
   background:linear-gradient(#fff .53em,rgba(255,255,255,.6) .53em);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sobe 1s both}
 .foto{width:min(790px,90vw);aspect-ratio:1.64;margin-top:calc(var(--f) * -.27);overflow:hidden;background:linear-gradient(135deg,#243b55,#6b2d5c 55%,#c4572e);animation:abre 1.2s .2s both}
 .foto div{width:100%;height:100%;background:url("foto.jpg") center/cover;transition:transform .3s ease-out;transform:scale(1.08)}
+.ativar-movimento{display:none;position:fixed;top:68px;right:5vw;z-index:21;padding:6px 10px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:rgba(2,3,7,.48);color:rgba(255,255,255,.68);font:500 9px Montserrat,Arial,sans-serif;letter-spacing:.025em;cursor:pointer;opacity:.78;transition:opacity .2s,border-color .2s}
+.ativar-movimento:active,.ativar-movimento:hover{opacity:1;border-color:rgba(255,255,255,.42)}
+@media(max-width:700px){.ativar-movimento{top:58px;right:5vw}}
 @keyframes sobe{from{opacity:0;transform:translateY(50px)}}
 @keyframes abre{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
 
@@ -87,21 +90,21 @@ footer{padding:40px 5vw;border-top:1px solid var(--linha)}
 .cena{position:relative}
 .cena .fundo{width:min(1200px,76vw);height:clamp(420px,80vh,800px);margin:auto;background:url("tour.jpg") center/cover,linear-gradient(160deg,#101a6b,#3b3fd0 55%,#0b0d2a)}
 .faixas{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:3vw}
-.faixa{display:flex;width:max-content;animation:andar 40s linear infinite}
+.faixa{display:flex;width:max-content;animation:andar 40s linear infinite;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 .faixa:nth-child(2){animation-direction:reverse}
-.faixa button{background:none;border:0;cursor:pointer;white-space:nowrap;padding:0 .45em;font:700 clamp(64px,9vw,130px)/1.25 Poppins,Arial,sans-serif;color:transparent;-webkit-text-stroke:3px #fff;letter-spacing:.03em;text-transform:uppercase}
+.faixa button{background:none;border:0;cursor:pointer;touch-action:pan-y; -webkit-tap-highlight-color:transparent;white-space:nowrap;padding:0 .45em;font:700 clamp(64px,9vw,130px)/1.25 Poppins,Arial,sans-serif;color:transparent;-webkit-text-stroke:3px #fff;letter-spacing:.03em;text-transform:uppercase}
 @keyframes andar{to{transform:translateX(-50%)}}
 .agendar{position:relative;margin-top:6px;border:0;cursor:pointer;padding:0 44px;font:700 20px Montserrat,Arial,sans-serif;display:inline-flex}
 dialog{margin:auto;width:min(460px,94vw);max-height:90dvh;padding:24px;background:#14151d;color:#f4f2ec;border:1px solid #3a3b42}
 dialog::backdrop{background:rgba(0,0,0,.8)}
-dialog button,dialog input,.link{font:600 15px Montserrat,Arial,sans-serif;padding:10px;background:transparent;color:inherit;border:1px solid #3a3b42;cursor:pointer}
+dialog button,dialog input,.link{font:600 15px Montserrat,Arial,sans-serif;min-height:44px;padding:10px;background:transparent;color:inherit;border:1px solid #3a3b42;cursor:pointer}
 dialog input,.link{width:100%;display:block;margin:8px 0;text-align:center}
 dialog button.sel,dialog .forte,.link{background:#fff;color:#111}
 dialog button:disabled{opacity:.25;cursor:default}
 .grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.grade button{padding:8px 0}
 .opcoes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .topo{display:flex;justify-content:space-between;align-items:center}
-.faixa:hover{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.faixa:hover{animation-play-state:paused}}
 .cena .fundo{transition:opacity .35s}
 .cena .fundo,.posts a{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);
@@ -129,10 +132,21 @@ footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .capa{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:0;pointer-events:none}
 #img2{width:100%;height:100%;background:url("foto2.jpg") center/cover,linear-gradient(135deg,#0f2f3f,#1d6a72 55%,#d9a441);transition:transform .3s ease-out}
 .faixas{filter:drop-shadow(0 0 6px rgba(0,0,0,.7))}
-@media(max-width:700px){.faixa button{-webkit-text-stroke-width:2px;font-size:68px}}
+@media(max-width:700px){
+  .faixa{animation-duration:26s!important;animation-play-state:running!important}
+  .faixa button{-webkit-text-stroke-width:2px;font-size:clamp(48px,13vw,68px);padding:0 .35em}
+}
+@media(hover:none), (pointer:coarse){
+  .faixa{animation-play-state:running!important}
+}
 h1{transition:translate .3s ease-out}
 .foto{width:min(580px,74vw)}
-@media(max-width:700px){.foto{width:74vw;max-height:46svh}}
+@media(max-width:700px){
+  .foto{width:74vw;max-height:46svh}
+  .trava{height:250svh}
+  .trava .hero{position:sticky;top:0;min-height:100svh;height:100svh}
+}
+/* Controle opcional do efeito de inclinação no celular */
 /* visual da agenda */
 #agenda-cliente{padding:0 22px 22px;border-radius:24px;border:1px solid rgba(150,160,255,.28);background:linear-gradient(165deg,#1b1d3a,#101119 45%);box-shadow:0 24px 80px rgba(60,70,220,.35)}
 #agenda-cliente::backdrop{background:rgba(5,6,14,.75);backdrop-filter:blur(8px)}
@@ -164,6 +178,7 @@ h1{transition:translate .3s ease-out}
   <a class="logo" href="#inicio"></a>
   <button class="abrir" id="abrir">☰ MENU</button>
 </header>
+<button class="ativar-movimento" id="ativar-movimento" type="button">tenha uma melhor imersão</button>
 
 <nav id="menu">
   <button class="abrir" id="fechar">✕ FECHAR</button>
@@ -182,6 +197,9 @@ h1{transition:translate .3s ease-out}
       <div class="capa" id="capa"><div id="img2"></div></div>
       </div>
     </div>
+    <div class="barra">
+      <a class="caixa esconde" href="#eventos">ROLE PARA BAIXO <span id="pagina">01 / 03</span></a>
+          </div>
   </section>
   </div>
 
@@ -251,31 +269,70 @@ $("#fechar").onclick = () => menu.classList.remove("on");
 menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.classList.remove("on"));
 addEventListener("keydown", e => e.key === "Escape" && menu.classList.remove("on"));
 
-// as fotos se movem com o balanço do celular, o dedo ou o mouse
+// Movimento da primeira foto e do nome: sem botão ou pedido de autorização.
+// Sensores que funcionam sem permissão explícita são usados automaticamente.
+// Em iPhone/iPad, o Safari bloqueia a inclinação física sem autorização; nesses
+// aparelhos, o efeito acompanha o dedo como alternativa sem pedir permissão.
 const limitar = n => Math.max(-.5, Math.min(.5, n));
+let fonteMovimento = "toque", baseInclinacao = null, sensorAtivo = false;
 function mover(x, y){
-  const t = `scale(1.2) translate(${limitar(x)*-50}px,${limitar(y)*-50}px)`;
-  $("#img").style.transform = t;
-  $("#nome").style.translate = `${limitar(x)*24}px ${limitar(y)*14}px`;  // nome também se move
+  x = limitar(x); y = limitar(y);
+  $("#img").style.transform = `scale(1.2) translate(${-x*50}px,${-y*50}px)`;
+  $("#nome").style.translate = `${x*24}px ${y*14}px`;
 }
 mover(0, 0);
-addEventListener("mousemove", e => mover(e.clientX/innerWidth - .5, e.clientY/innerHeight - .5));
-const toque = e => mover(e.touches[0].clientX/innerWidth - .5, e.touches[0].clientY/innerHeight - .5);
-addEventListener("touchstart", toque, {passive:true});
-addEventListener("touchmove", toque, {passive:true});
 
-let base = null;  // posição em que a pessoa está segurando o celular
-function inclinar(e){
-  if (e.gamma === null) return;
-  base = base || {g: e.gamma, b: e.beta};
-  mover((e.gamma - base.g)/25, (e.beta - base.b)/25);
+const palco = $(".hero");
+function moverPeloPonteiro(e){
+  if (e.pointerType === "touch") return;
+  if (fonteMovimento === "sensor") return;
+  fonteMovimento = "ponteiro";
+  mover(e.clientX/innerWidth - .5, e.clientY/innerHeight - .5);
 }
-const ligar = () => addEventListener("deviceorientation", inclinar);
-const Sensor = window.DeviceOrientationEvent;
-if (Sensor && Sensor.requestPermission) {
-  // iPhone: pede permissão no primeiro toque na tela
-  addEventListener("click", () => Sensor.requestPermission().then(r => r === "granted" && ligar()).catch(() => {}), {once:true});
-} else ligar();
+palco.addEventListener("pointermove", moverPeloPonteiro, {passive:true});
+palco.addEventListener("pointerleave", () => {
+  if (fonteMovimento !== "sensor") mover(0, 0);
+}, {passive:true});
+function moverPeloToque(e){
+  if (!e.touches || !e.touches.length) return;
+  const t = e.touches[0];
+  fonteMovimento = "toque";
+  mover(t.clientX/innerWidth - .5, t.clientY/innerHeight - .5);
+}
+palco.addEventListener("touchstart", moverPeloToque, {passive:true});
+palco.addEventListener("touchmove", moverPeloToque, {passive:true});
+palco.addEventListener("touchend", () => {
+  if (fonteMovimento === "toque") mover(0, 0);
+}, {passive:true});
+
+function inclinacao(e){
+  if (e.gamma == null || e.beta == null) return;
+  if (!baseInclinacao) baseInclinacao = {gamma:e.gamma, beta:e.beta};
+  fonteMovimento = "sensor";
+  mover((e.gamma-baseInclinacao.gamma)/35, (e.beta-baseInclinacao.beta)/35);
+}
+const botaoMovimento = $("#ativar-movimento");
+if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
+  // iPhone/iPad: o Safari só libera o giroscópio após um toque explícito.
+  botaoMovimento.style.display = "inline-flex";
+  botaoMovimento.addEventListener("click", async () => {
+    try {
+      const permissao = await DeviceOrientationEvent.requestPermission();
+      if (permissao === "granted") {
+        addEventListener("deviceorientation", inclinacao, true);
+        botaoMovimento.remove();
+      } else {
+        botaoMovimento.textContent = "toque para tentar novamente";
+      }
+    } catch {
+      botaoMovimento.textContent = "movimento indisponível neste navegador";
+    }
+  });
+} else if (window.DeviceOrientationEvent) {
+  // Android e navegadores que permitem leitura do sensor sem autorização.
+  addEventListener("deviceorientation", inclinacao, true);
+  sensorAtivo = true;
+}
 
 // a tela fica parada enquanto a segunda foto aparece
 function revelar(){
